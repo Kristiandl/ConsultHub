@@ -61,7 +61,7 @@ Et arkitekturdiagram tilføjes, når flere dele er på plads.
 1. Hent koden:
 
 ```bash
-git clone https://github.com/<dit-brugernavn>/ConsultHub.git
+git clone https://github.com/Kristiandl/ConsultHub.git
 cd ConsultHub
 ```
 
