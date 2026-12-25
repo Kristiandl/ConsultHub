@@ -1,4 +1,5 @@
 using ConsultHub.Api.Data;
+using ConsultHub.Api.Services;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using System.Text.Json.Serialization;
@@ -11,6 +12,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 // Add services to the container.
 builder.Services.AddControllers()
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+
+builder.Services.AddScoped<ITimeEntryService, TimeEntryService>();
 
 builder.Services.AddOpenApi();
 

@@ -19,3 +19,9 @@ public record CreateTimeEntryDto(
     DateOnly Date,
     [Range(0.01, 24)] decimal Hours,
     [StringLength(500)] string? Note);
+
+public record UpdateTimeEntryDto(
+    int ProjectId,
+    DateOnly Date,
+    [Range(0.01, 24)] decimal Hours,
+    [StringLength(500)] string? Note);
