@@ -166,7 +166,7 @@ public class TimeEntryService : ITimeEntryService
         if (alreadyLogged + newHours > MaxHoursPerDay)
         {
             var remaining = MaxHoursPerDay - alreadyLogged;
-            return $"Maks. {MaxHoursPerDay} timer pr. dag. Der er allerede registreret {alreadyLogged} timer den {date}, så der er {remaining} timer tilbage.";
+            return $"Maks. {MaxHoursPerDay} timer pr. dag. Der er allerede registreret {alreadyLogged} timer den {date:yyyy-MM-dd}, så der er {remaining} timer tilbage.";
         }
 
         return null;

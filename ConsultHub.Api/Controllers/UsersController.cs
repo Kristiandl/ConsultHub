@@ -46,16 +46,18 @@ public class UsersController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<UserDto>> Create(CreateUserDto dto)
     {
-        var emailTaken = await _db.Users.AnyAsync(u => u.Email == dto.Email);
+        var email = dto.Email.Trim().ToLowerInvariant();
+        var emailTaken = await _db.Users.AnyAsync(u => u.Email == email);
+
         if (emailTaken)
         {
-            return Conflict($"Der findes allerede en bruger med e-mailen {dto.Email}.");
+            return Conflict($"Der findes allerede en bruger med e-mailen {email}.");
         }
 
         var user = new User
         {
             Name = dto.Name,
-            Email = dto.Email,
+            Email = email,
             Role = dto.Role
         };
 
