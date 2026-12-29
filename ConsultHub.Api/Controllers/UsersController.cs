@@ -42,30 +42,4 @@ public class UsersController : ControllerBase
 
         return Ok(user);
     }
-
-    [HttpPost]
-    public async Task<ActionResult<UserDto>> Create(CreateUserDto dto)
-    {
-        var email = dto.Email.Trim().ToLowerInvariant();
-        var emailTaken = await _db.Users.AnyAsync(u => u.Email == email);
-
-        if (emailTaken)
-        {
-            return Conflict($"Der findes allerede en bruger med e-mailen {email}.");
-        }
-
-        var user = new User
-        {
-            Name = dto.Name,
-            Email = email,
-            Role = dto.Role
-        };
-
-        _db.Users.Add(user);
-        await _db.SaveChangesAsync();
-
-        var result = new UserDto(user.Id, user.Name, user.Email, user.Role);
-
-        return CreatedAtAction(nameof(GetById), new { id = user.Id }, result);
-    }
 }

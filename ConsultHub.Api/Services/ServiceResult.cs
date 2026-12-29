@@ -1,6 +1,6 @@
 namespace ConsultHub.Api.Services;
 
-public enum ServiceError { None, NotFound, Invalid }
+public enum ServiceError { None, NotFound, Invalid, Conflict }
 
 public class ServiceResult<T>
 {

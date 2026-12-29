@@ -7,4 +7,5 @@ public class User
     public string Email { get; set; } = string.Empty;
     public List<TimeEntry> TimeEntries { get; set; } = new();
     public UserRole Role { get; set; }
+    public string PasswordHash { get; set; } = string.Empty;
 }
