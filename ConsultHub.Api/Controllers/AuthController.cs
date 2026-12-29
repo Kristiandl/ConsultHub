@@ -26,4 +26,13 @@ public class AuthController : ControllerBase
 
         return CreatedAtAction("GetById", "Users", new { id = result.Value!.Id }, result.Value);
     }
+
+    [HttpPost("login")]
+    public async Task<ActionResult<LoginResponseDto>> Login(LoginDto dto)
+    {
+        var result = await _service.LoginAsync(dto);
+        if (result is null) return Unauthorized("Forkert e-mail eller password.");
+
+        return result;
+    }
 }

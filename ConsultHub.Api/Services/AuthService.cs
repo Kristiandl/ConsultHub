@@ -10,11 +10,13 @@ public class AuthService : IAuthService
 {
     private readonly AppDbContext _db;
     private readonly IPasswordHasher<User> _hasher;
+    private readonly TokenService _tokens;
 
-    public AuthService(AppDbContext db, IPasswordHasher<User> hasher)
+    public AuthService(AppDbContext db, IPasswordHasher<User> hasher, TokenService tokens)
     {
         _db = db;
         _hasher = hasher;
+        _tokens = tokens;
     }
 
     public async Task<ServiceResult<UserDto>> RegisterAsync(RegisterDto dto)
@@ -33,5 +35,17 @@ public class AuthService : IAuthService
         await _db.SaveChangesAsync();
 
         return ServiceResult<UserDto>.Ok(new UserDto(user.Id, user.Name, user.Email, user.Role));
+    }
+
+    public async Task<LoginResponseDto?> LoginAsync(LoginDto dto)
+    {
+        var email = dto.Email.Trim().ToLowerInvariant();
+        var user = await _db.Users.FirstOrDefaultAsync(u => u.Email == email);
+        if (user is null) return null;
+
+        var result = _hasher.VerifyHashedPassword(user, user.PasswordHash, dto.Password);
+        if (result == PasswordVerificationResult.Failed) return null;
+
+        return new LoginResponseDto(_tokens.CreateToken(user));
     }
 }
